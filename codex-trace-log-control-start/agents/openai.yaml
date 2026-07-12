@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Trace Log Control Start"
+  short_description: "Enable selective blocking of Codex SQLite TRACE writes"
+  default_prompt: "Use $codex-trace-log-control-start to stop Codex TRACE log writes."

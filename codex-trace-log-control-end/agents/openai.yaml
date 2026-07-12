@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Trace Log Control End"
+  short_description: "Remove the Codex SQLite TRACE write blocker safely"
+  default_prompt: "Use $codex-trace-log-control-end to restore Codex TRACE log writes."

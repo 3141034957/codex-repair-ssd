@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Trace Log Control Check"
+  short_description: "Check whether Codex still writes SQLite TRACE logs"
+  default_prompt: "Use $codex-trace-log-control-check to inspect whether Codex still writes TRACE logs."
