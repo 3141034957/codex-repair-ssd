@@ -62,6 +62,9 @@ def main() -> int:
         recent_total = sum(levels.values())
         trace_count = levels.get("TRACE", 0)
         trace_percentage = round(trace_count * 100 / recent_total, 2) if recent_total else None
+        trace_percentage_display = (
+            f"{trace_percentage:.2f}%" if trace_percentage is not None else "N/A (no recent logs)"
+        )
         blockers = [name for name in ("codex_block_trace_logs", "block_log_inserts") if name in triggers]
         if blockers:
             verdict = "protected-unverifiable"
@@ -76,6 +79,7 @@ def main() -> int:
             "window_minutes": args.minutes, "recent_levels": levels,
             "recent_total": recent_total, "trace_count": trace_count,
             "trace_percentage": trace_percentage,
+            "trace_percentage_display": trace_percentage_display,
             "blocker_triggers": blockers,
             "selective_trace_blocker": "codex_block_trace_logs" in blockers and
                 "NEW.level" in triggers.get("codex_block_trace_logs", ""),

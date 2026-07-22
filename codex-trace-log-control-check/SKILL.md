@@ -11,7 +11,20 @@ Run this Skill's sole entry point:
 python3 scripts/check.py
 ```
 
-Pass `--minutes N` to change the 10-minute evidence window and `--db PATH` for a non-default database. Report the version, recent level counts, recent total, TRACE count and percentage, trigger state, database/WAL sizes, and verdict. Treat `trace_percentage: null` as undefined because the window contains no logs.
+Pass `--minutes N` to change the 10-minute evidence window and `--db PATH` for a non-default database.
+
+Always report every item below, including when a blocker is active:
+
+- Codex version and time window
+- Recent counts by level
+- Recent total
+- TRACE count
+- TRACE percentage, using `trace_percentage_display` verbatim
+- Trigger state
+- Database and WAL sizes
+- Verdict
+
+Never omit TRACE percentage for `protected-unverifiable`. The percentage still describes retained rows in the recent window; the verdict only means those rows cannot prove whether upstream Codex is fixed. If the window has no logs, report `N/A (no recent logs)` rather than inventing a percentage.
 
 Interpret verdicts precisely:
 
